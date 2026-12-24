@@ -7,15 +7,6 @@
 <body bgcolor="midnightblue ">
 <div id="t1"></div>
 
-<div id="count">
-<input type="button" value="-" onclick="マイナス()" id="button">
-<input type="button" value="+" onclick="プラス()" id="button">
-</div>
-
-<div id="t2"></div>
-<div id="t3"></div>
-<div id="t4"></div>
-
 <script src="ボキャブラリー・食べ物.js"></script>
 <script src="ボキャブラリー・町.js"></script>
 <script src="ボキャブラリー・人物.js"></script>
@@ -23,49 +14,13 @@
 <script src="ニュース差分.js"></script>
 <script src="スクロール.js"></script>
 <script>
-let num=null
-let array=null
-
-function arrayfunc(){
-num=0
-array=[]
-
-for (let i = 1; i < 102; i++){
+function disp(){
 main();
-array.push(ニュース本文[ニュース乱数])
-mes();
+document.getElementById("t1").innerHTML = `＜本時のニュース＞<br>${ニュース本文[ニュース乱数]}<br>`;
 }
 
-}
-
-arrayfunc();
-
-function mes(){
-main();
-document.getElementById("t1").innerHTML = `＜本時のニュース＞<br>${array[num]}<br>`;
-
-if(num>100){
-document.getElementById("t4").innerHTML = `<input type="button" value="もういちど" onclick="arrayfunc()" id="button">`;
-}else{
-document.getElementById("t4").innerHTML = ``;
-}
-
-}
-mes();
-
-function プラス(){
-num++
-document.getElementById("t3").innerHTML = `${num}`
-mes();
-}
-
-function マイナス(){
-num--
-document.getElementById("t3").innerHTML = `${num}`
-mes();
-}
-
-
+disp();
+window.setInterval(disp, 15000);
 
 
 </script>
@@ -79,18 +34,6 @@ font-size: 32px;
 color: white;
 -webkit-text-size-adjust: none;
 }
-#t2{
--webkit-text-size-adjust: none;
-color: white;
-}  
-#t3{
--webkit-text-size-adjust: none;
-color: white;
-}  
-#t4{
--webkit-text-size-adjust: none;
-color: white;
-}  
 </style>
 </body>
 </html>
